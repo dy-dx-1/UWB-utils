@@ -146,7 +146,7 @@ if __name__ == "__main__":
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
 
-    with DW1000(0, 0, 2, 64, 6, 128, 9, True, None, verbose=True) as dw:
+    with DW1000(0, 0, 1_000_000, 5_000_000, 2, 64, 6, 128, 9, True, None, verbose=True) as dw:
 
         if isinstance(ANCHOR_IDS, int): 
             ANCHOR_IDS = [ANCHOR_IDS]

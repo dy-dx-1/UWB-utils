@@ -14,7 +14,7 @@ the defined range measurement or the associated range to the fixed position. The
 Configures anchors (Loco Positioning Nodes) without needing a Crazyflie or Micro-USB connection. 
 
 Set the ID of the anchors to target and the desired configuration and the script will send UWB commands to modify the settings and confirm the changes. 
-Requires a SPI connection with a DW1000 module / a Loco Positioning Deck. 
+Requires a SPI connection with a DWM1000 module / a Loco Positioning Deck on SPI bus and chip select 0. 
 
 **NOTE:** As of 2026-10-13, I haven't added the functionality to verify that changes to the TDOA2 mode took place. Run the code multiple times if you want to be sure. 
 ### dynamic_MIST.py 

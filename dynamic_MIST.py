@@ -53,7 +53,7 @@ ANCHORS_ETS = {
 REFRESH_RATE = 1.0  # Plot updates per second
 UDP_HOST = "127.0.0.1"
 UDP_PORT = 5005
-SHOW_3D = True
+SHOW_3D = False
 SHOW_TRAJECTORY = True
 ANCHORS=ANCHORS_ETS
 

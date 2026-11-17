@@ -1,6 +1,6 @@
 contourpy==1.3.3
 cycler==0.12.1
-dw1000-spi==0.1.0
+dw1000-spi==0.2.0
 fonttools==4.68.0
 kiwisolver==1.5.1
 matplotlib==3.11.2
