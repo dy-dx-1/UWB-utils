@@ -3,7 +3,6 @@ Continuously plots UDP position updates in matplotlib using WebAgg.
 This script is designed to be ran on a remote computer through SSH and displayed on a local computer with the web interface
 
 SETUP:
-
 1. On your main computer, create an SSH tunnel:
 
        ssh -L 8988:127.0.0.1:8988 pi@raspberrypi_ip
@@ -15,6 +14,8 @@ SETUP:
 The positioning process must send each update to the configured UDP
 address as a little-endian int32 tag ID followed by three float32 coordinates:
 (id, x, y, z), packed with ``<ifff``.
+
+UNITS ARE EXPECTED TO BE IN METERS!
 """
 
 import itertools
@@ -24,7 +25,7 @@ import struct
 import threading
 import numpy as np
 
-# Anchor positions in the same units as the coordinates: {anchor_id: (x, y, z)}.
+# Anchor positions in METERS!, like the coordinates: {anchor_id: (x, y, z)}.
 ANCHORS_MIST = {1: (4.736, 2.194, 1.213), 
            2: (1.373, 5.520, 2.190), 
            3: (1.372, 0.150, 0.128), 
@@ -34,23 +35,22 @@ ANCHORS_MIST = {1: (4.736, 2.194, 1.213),
            7: (0.223, 0.458, 2.190), 
            8: (5.045, 4.194, 1.070)} 
 ANCHORS_ETS = {
-    0: (-1.4700000286102295, -2.4000000953674316, 2.7100000381469727),
-    1: (-1.5399999618530273, 1.659999966621399, 1.7200000286102295),
-    2: (2.640000104904175, 9.979999542236328, 1.0499999523162842),
-    3: (7.900000095367432, 5.0, 2.0),
-    4: (7.96999979019165, 1.090000033378601, 2.240000009536743),
-    5: (8.020000457763672, -2.7300000190734863, 2.0799999237060547),
-    6: (2.309999942779541, -3.869999885559082, 2.25),
-    7: (4.690000057220459, 5.610000133514404, 2.1500000953674316),
-    8: (-1.5499999523162842, 6.840000152587891, 2.700000047683716),
-    9: (-1.5700000524520874, 9.25, 2.8499999046325684),
-}
+    0: (-1.482, -2.771, 2.737),
+    1: (-1.454, 2.829, 1.908),
+    2: (2.689, 9.408, 1.268),
+    3: (7.852, 4.481, 2.054),
+    4: (7.887, 0.505, 2.29),
+    5: (7.777, -3.364, 2.14),
+    6: (2.41, -4.38, 2.3),
+    7: (3.765, 6.231, 2.195),
+    8: (-1.473, 6.343, 2.75),
+    9: (-1.177, 9.418, 2.26)}
 
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-REFRESH_RATE = 1.0  # Plot updates per second
+REFRESH_RATE = 10  # Plot updates per second
 UDP_HOST = "127.0.0.1"
 UDP_PORT = 5005
 SHOW_3D = False
@@ -140,14 +140,14 @@ def udp_receiver_worker():
 if SHOW_3D:
     figure = plt.figure(figsize=(7, 6))
     axis = figure.add_subplot(111, projection="3d")
-    axis.set_zlabel("Z (cm)")
+    axis.set_zlabel("Z (m)")
 else:
     figure, axis = plt.subplots(figsize=(6, 6))
     axis.set_aspect("equal", adjustable="datalim")
 
 axis.set_title("Dynamic Tag Position")
-axis.set_xlabel("X (cm)")
-axis.set_ylabel("Y (cm)")
+axis.set_xlabel("X (m)")
+axis.set_ylabel("Y (m)")
 
 if ANCHORS:
     anchor_positions = np.asarray(list(ANCHORS.values()), dtype=float)
@@ -251,7 +251,7 @@ def update_plot(frame):
     if new_positions and not SHOW_3D:
         tag_id, position = new_positions[-1]
         axis.set_title(
-            f"Dynamic Tag Position (Tag {tag_id}, Z={position[2]:.2f} cm)"
+            f"Dynamic Tag Position (Tag {tag_id}, Z={position[2]:.2f}m)"
         )
 
     if SHOW_3D:
