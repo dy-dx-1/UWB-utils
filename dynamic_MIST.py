@@ -143,7 +143,7 @@ if SHOW_3D:
     axis.set_zlabel("Z (m)")
 else:
     figure, axis = plt.subplots(figsize=(6, 6))
-    axis.set_aspect("equal", adjustable="datalim")
+    axis.set_aspect("equal", adjustable="box")
 
 axis.set_title("Dynamic Tag Position")
 axis.set_xlabel("X (m)")
@@ -168,6 +168,8 @@ if ANCHORS:
             markersize=12,
             label="Anchors",
         )
+
+axis.set_autoscale_on(False)
 
 
 # ============================================================
@@ -253,29 +255,6 @@ def update_plot(frame):
         axis.set_title(
             f"Dynamic Tag Position (Tag {tag_id}, Z={position[2]:.2f}m)"
         )
-
-    if SHOW_3D:
-        if SHOW_TRAJECTORY:
-            trajectories = [
-                np.asarray(trajectory)
-                for trajectory in tag_trajectories.values()
-                if trajectory
-            ]
-            all_points = (
-                np.concatenate(trajectories)
-                if trajectories
-                else np.empty((0, 3))
-            )
-        elif positions:
-            all_points = np.asarray(list(positions.values()))
-        else:
-            all_points = np.empty((0, 3))
-        if len(all_points):
-            axis.auto_scale_xyz(all_points[:, 0], all_points[:, 1], all_points[:, 2])
-    else:
-        if new_positions:
-            axis.relim()
-            axis.autoscale_view()
 
     return tuple(tag_lines.values()) + tuple(tag_points.values())
 
