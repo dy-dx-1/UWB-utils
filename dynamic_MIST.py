@@ -168,6 +168,7 @@ if ANCHORS:
             markersize=12,
             label="Anchors",
         )
+    axis.margins(0.1)
 
 axis.set_autoscale_on(False)
 
