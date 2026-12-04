@@ -168,7 +168,13 @@ if ANCHORS:
             markersize=12,
             label="Anchors",
         )
-    axis.margins(0.1)
+    anchor_min = anchor_positions.min(axis=0)
+    anchor_max = anchor_positions.max(axis=0)
+    padding = np.maximum((anchor_max - anchor_min) * 0.1, 0.1)
+    axis.set_xlim(anchor_min[0] - padding[0], anchor_max[0] + padding[0])
+    axis.set_ylim(anchor_min[1] - padding[1], anchor_max[1] + padding[1])
+    if SHOW_3D:
+        axis.set_zlim(anchor_min[2] - padding[2], anchor_max[2] + padding[2])
 
 axis.set_autoscale_on(False)
 
